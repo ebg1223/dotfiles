@@ -1,0 +1,3 @@
+interface:
+  display_name: "Model Eval"
+  short_description: "Compare model performance on matched engineering tasks"

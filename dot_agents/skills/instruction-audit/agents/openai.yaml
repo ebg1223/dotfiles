@@ -1,0 +1,3 @@
+interface:
+  display_name: "Instruction Audit"
+  short_description: "Find conflicts and drift in agent instructions"

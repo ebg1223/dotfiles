@@ -3,14 +3,21 @@ name: living-plan
 description: >
   Create and maintain a living-plan HTML dashboard. Use when explicitly
   requested, when work spans sessions, or when it needs persistent
-  coordination. Update an existing plan when the task changes that plan's
+  coordination. Also use for explicit requests for a decision trail or append-only decision log.
+  Update an existing plan when the task changes that plan's
   scope, decisions, status, dependencies, or verification evidence.
   Don't use for bounded single-session tasks unless requested.
 metadata:
   short-description: "Create/maintain living-plan HTML dashboards"
 ---
 
-# Living Plan
+# Living plan
+
+## Decision history
+
+For a decision log alone, follow [decision history](references/decision-history.md) and stop there. No dashboard is needed. For a plan, keep rulings in `decisions.ruled` and dated changes in `updateLog`. Link an existing trail when the chronology matters. Keep one authoritative record per decision.
+
+## Dashboard
 
 A living plan is ONE self-contained HTML file that serves four roles at once:
 

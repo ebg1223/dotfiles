@@ -1,9 +1,9 @@
 # Dotfiles for Linux and macOS
 
-Chezmoi manages shell and application settings, 5 custom skills under
+Chezmoi manages shell and application settings, 6 custom skills under
 `~/.agents/skills`, and shared agent definitions under `~/.agents/agents`.
 Claude skill links point to the shared files. The custom skills are
-living-plan, architect, decision-trail, review-loop, and work. The shared
+living-plan, architect, review-loop, work, model-eval and instruction-audit. The shared
 session-start hook, delegate definition, and model reference are included.
 Chezmoi no longer manages the old OpenCode configuration or retired Claude
 roles. Existing copies on other machines are not removed.
@@ -156,6 +156,11 @@ generated files; edit their source transforms instead. The Hunk skill comes
 from its installed package rather than tracking its machine-specific symlink.
 
 ## Verify changes
+
+Run `python3 scripts/check-agent-skills.py` with PyYAML against the installed
+agent directory or pass a rendered `.agents` directory as its first argument.
+The fixtures exercise matched scoring, instruction checks and decision logs.
+The decision log now lives in living-plan. Use native research with AGENTS.md.
 
 Run `python3 scripts/check-portability.py` from this repository with Python 3.11
 or newer, chezmoi, bash, and zsh installed. It renders Linux, Apple Silicon Mac,

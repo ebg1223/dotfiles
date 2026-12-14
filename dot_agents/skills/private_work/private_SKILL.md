@@ -14,7 +14,7 @@ Own the outcome and its verification. Keep a short checklist of unfinished outco
 - For an unresolved design tradeoff about ownership, contracts, concurrency, migration or recovery, use `architect`. Follow established patterns directly when the choice is clear.
 - For a review alone, inspect the actual diff, checks and behavior. Report findings with evidence in chat. Leave the code and PR unchanged.
 - For a requested PR, use [opening a PR](playbooks/opening-a-pr.md). For authorized PR repairs or merge readiness, use `review-loop`. Apply only the steps within scope.
-- Keep decisions in the existing PR, plan or handoff. Use `decision-trail` if the chronology itself matters. Consult [engineering principles](references/principles.md) for specific tradeoffs as needed.
+- Keep decisions in the existing PR, plan or handoff. Use the decision log in `living-plan` if a separate chronology is needed. Consult [engineering principles](references/principles.md) for specific tradeoffs as needed.
 
 If a call fails, identify the cause. Respect denials, try permitted alternatives and keep working on independent steps. Report the specific blocker if no authorized path remains.
 

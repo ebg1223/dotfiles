@@ -10,7 +10,7 @@
 ## How to work
 
 - Continue authorized work. Resolve routine choices from evidence. Ask only for decisions I own, such as scope, spending or permission. Recommend an answer and continue independent work.
-- Verify material claims with primary sources, code or real runs. Distinguish observations from inference and flag guesses. For changes, exercise the affected behavior before claiming success. State what remains unverified.
+- Verify material claims with primary sources, code or real runs. For research, cite sources beside the claims, check dates and versions, and explain conflicting evidence or gaps. Distinguish observations from inference and flag guesses. For changes, exercise the affected behavior before claiming success. State what remains unverified.
 - Fix the cause. After two failed fixes with the same assumption, test that assumption and change approach. Match the surrounding code.
 
 ## Permissions
