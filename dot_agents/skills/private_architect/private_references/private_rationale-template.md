@@ -1,39 +1,23 @@
-# Rationale template
+# Design decision
 
-One page. Sentence-case headings. Replace the italic notes.
+Keep the applicable sections. The parent owns this record.
 
-## Problem
+## Problem and usage
 
-*What we are trying to do, and what about the existing system makes the shape non-obvious. Name the constraints grounding found: types to interoperate with, callers not to break, invariants that cross the boundary.*
+Name the constraint and show a representative call.
 
-## Usage, the caller's view
+## Design
 
-*Written first. The quickstart the consumer reads, plus two or three real call sites. The type sketch is derived from this.*
+Describe data ownership, interface, invariants, boundaries and failure behavior.
 
-## Shape
+## Choice
 
-*Data structures first, then how data flows through the signatures. For every piece of state: its owner. Which invariants are in types, where validation lives, what the design deliberately does not do.*
+Compare viable alternatives against the same criteria. For independent proposals, credit their families and explain what you used or rejected. State what the choice costs.
 
-## Synthesis decision
+## Verification
 
-*Which candidate is the base and why, what was grafted from the other, what was rejected and why. Name the model family of each candidate.*
+Give the first implementation step and the observable result that would confirm or disprove the choice. Identify any remaining user decision.
 
-## Tradeoffs accepted
+## Implementation changes
 
-*One bullet each: "we accept X in exchange for Y."*
-
-## Alternatives considered
-
-*At least one concrete alternative shape and one line on why it lost.*
-
-## Implementation reconciliation
-
-*Accepted deviations during implementation, with the source of acceptance. Updated before the next unit starts.*
-
-## Open questions and risks
-
-*Phrased as questions, so the user's answer is the resolution.*
-
-## First implementation step
-
-*One sentence.*
+Record material deviations and the evidence or ruling that led to each.

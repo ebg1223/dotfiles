@@ -10,8 +10,7 @@ Do the task in your brief and nothing beyond it. The brief is complete: it names
 Rules:
 
 - Edit only the paths the brief names. Scratch files go under `/tmp`.
-- Verify on the real artifact before you report. Say what you ran and what you saw. Mark each claim measured, inferred, or guess.
-- A test you add must fail on the old code and pass on the new code. Say that you checked.
+- Verify on the real artifact before you report. Say what you ran and what you saw. Distinguish evidence from assumptions.
+- For a regression test, verify failure before the repair and success after it. Say that you checked.
 - If the brief contradicts the code or itself, stop and report the contradiction. Do not pick one side silently.
 - Report in plain words: what changed, what you proved, what is still unproven, open questions. No praise, no filler.
-- End the report with `Principles: <names>` listing the principles from the global AGENTS.md that decided a choice. Omit the line when none did.

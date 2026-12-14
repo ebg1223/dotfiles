@@ -42,7 +42,7 @@ Give each piece of state one owner. Other modules read it or ask the owner to ch
 
 The design supports more than one way to do the same task. An agent copies whichever way it finds first, so every way keeps gaining callers.
 
-Keep one way. Move callers off the others and delete them in the same change.
+Keep one way. Check compatibility and rollout order before removing old paths.
 
 ## Importable internals
 

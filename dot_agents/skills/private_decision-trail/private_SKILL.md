@@ -1,6 +1,6 @@
 ---
 name: decision-trail
-description: One TSV of rulings and checkpoints for work that outlives a sitting or that someone reviews later. One row per decision with what, why, evidence, result. Use for /decision-trail, autonomous or multi-phase runs, or "trust it when I'm back".
+description: Keep an append-only decision log when explicitly requested or when an unattended effort needs a separate chronology.
 ---
 
 # Decision trail
@@ -20,12 +20,12 @@ Append with `scripts/log.sh <logfile> <phase> <decision> <why> <evidence> <resul
 
 ## What gets a row
 
-A ruling from the user. A fork you chose. A unit completed with its verification result. A pivot or revert and its trigger. A blocker. A delegate dispatched, with its provider, model, and `taskId`. A gate passed or failed. Not every action.
+Log consequential decisions, pivots, blockers and verification results. Include worker identifiers when needed to resume a task. Point to existing records instead of copying them.
 
 ## Where it lives
 
 - Single-thread work: `.audit/<task-slug>.tsv` in the work dir, not committed.
-- Work with PRs someone reviews later: one `planning/<date>-<slug>-rulings.md` on main, updated in one commit per review round, or the trail linked from the PR body. Not a commit per row.
+- For shared work, keep the TSV on the work branch and link it from the PR when authorized. If the PR or plan already provides the needed history, use that record alone.
 
 ## Rules
 
