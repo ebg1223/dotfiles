@@ -1,12 +1,12 @@
 # Dotfiles for Linux and macOS
 
-Chezmoi manages shell and application settings, 6 custom skills under
-`~/.agents/skills`, and shared agent definitions under `~/.agents/agents`.
-Claude skill links point to the shared files. The custom skills are
-living-plan, architect, review-loop, work, model-eval and instruction-audit. The shared
-session-start hook, delegate definition, and model reference are included.
-Chezmoi no longer manages the old OpenCode configuration or retired Claude
-roles. Existing copies on other machines are not removed.
+Chezmoi manages shell and application settings, shared agent instructions,
+the Claude compaction hook, model preferences and eight skills in `~/.agents`.
+These are catch-up, council, full-send, full-stop, grilling, living-plan,
+modernize and review-loop. Claude links to the shared skills. Codex reads
+them directly. Run `~/.agents/link.sh` after applying to link additional
+installed skills and configure Gemini and OpenCode discovery. See the
+[agent setup](dot_agents/private_README.md) for details.
 
 ## Sync to a Mac
 
@@ -133,7 +133,7 @@ bad or missing checksums without touching the live tool store.
 ## Platform differences
 
 - Home paths use `{{ .chezmoi.homeDir }}` where an absolute path is needed.
-  Shared skill links use relative paths.
+  Claude skill links use the target home directory.
 - Linux systemd and desktop configuration is excluded on macOS. BB's service
   definition is Linux-only; this repository does not create a Mac LaunchAgent.
 - Omarchy terminal theme imports and the Neovim theme link are Linux-only.
@@ -142,8 +142,7 @@ bad or missing checksums without touching the live tool store.
 - Mise and skill files with their own `{{ ... }}` syntax remain plain files
   unless they need chezmoi substitution.
 
-Downloaded skills recorded in the skills installer lockfile are not vendored
-here. Reinstall them with their original installer when needed. Authentication
+Of the installer skills, only the locally customized grilling skill is tracked here. Reinstall the others with their original installer when needed. Authentication
 files, session databases, caches, and generated plugin installation records
 are not part of this portability pass.
 
@@ -159,8 +158,8 @@ from its installed package rather than tracking its machine-specific symlink.
 
 Run `python3 scripts/check-agent-skills.py` with PyYAML against the installed
 agent directory or pass a rendered `.agents` directory as its first argument.
-The fixtures exercise matched scoring, instruction checks and decision logs.
-The decision log now lives in living-plan. Use native research with AGENTS.md.
+The fixtures check skill metadata, local references, link creation, drift
+detection and decision logs.
 
 Run `python3 scripts/check-portability.py` from this repository with Python 3.11
 or newer, chezmoi, bash, and zsh installed. It renders Linux, Apple Silicon Mac,

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Full Send"
+  short_description: "Prepare a verified PR and confirm before merging"
+  default_prompt: "Use $full-send to prepare this PR and ask before merging."

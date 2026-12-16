@@ -11,36 +11,6 @@
       "installedAt": "2026-08-14T23:08:22.522Z",
       "updatedAt": "2026-08-14T23:08:22.522Z"
     },
-    "handoff": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/productivity/handoff/SKILL.md",
-      "skillFolderHash": "184d485ae68a2132893a94239b2b85d253e6152b",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-08-14T23:08:22.522Z",
-      "updatedAt": "2026-08-14T23:08:22.522Z"
-    },
-    "resolving-merge-conflicts": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/engineering/resolving-merge-conflicts/SKILL.md",
-      "skillFolderHash": "6aa1ed0b40fac0ebea5c0cf6f2addf82c99b6323",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-08-14T23:08:22.524Z",
-      "updatedAt": "2026-08-14T23:08:22.524Z"
-    },
-    "to-questionnaire": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/productivity/to-questionnaire/SKILL.md",
-      "skillFolderHash": "7c4d04fb4d77824d7d98433ee7a8b17dde5efa13",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-08-14T23:08:22.525Z",
-      "updatedAt": "2026-08-14T23:08:22.525Z"
-    },
     "wait-what": {
       "source": "mattpocock/skills",
       "sourceType": "github",
@@ -60,26 +30,6 @@
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-08-14T23:08:22.527Z",
       "updatedAt": "2026-08-14T23:08:22.527Z"
-    },
-    "writing-for-agents": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/productivity/writing-for-agents/SKILL.md",
-      "skillFolderHash": "bd9c9c4762db0a9a094fd419316ebd4b0444d06e",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-08-14T23:08:22.527Z",
-      "updatedAt": "2026-08-14T23:08:22.527Z"
-    },
-    "domain-modeling": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/engineering/domain-modeling/SKILL.md",
-      "skillFolderHash": "388c9822641805ca2dcd5038e68a1d5282437ee5",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-09-18T19:23:10.851Z",
-      "updatedAt": "2026-09-18T19:31:59.353Z"
     },
     "answer-me-with-html": {
       "source": "QingYunA/answer-me-with-html",

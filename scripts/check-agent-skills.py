@@ -1,5 +1,10 @@
 """Run with Python 3 and PyYAML against a rendered agent setup, using isolated fixtures."""
 import json
+import os
+import re
+import shutil
+
+import yaml
 from pathlib import Path
 import subprocess
 import sys
@@ -8,8 +13,6 @@ import unittest
 
 ROOT = Path(sys.argv.pop(1)).resolve() if len(sys.argv) > 1 else Path.home() / ".agents"
 SKILLS = ROOT / "skills"
-CHECK = SKILLS / "instruction-audit/scripts/check.py"
-SCORE = SKILLS / "model-eval/scripts/score.py"
 
 
 class WorkflowTests(unittest.TestCase):
@@ -18,86 +21,61 @@ class WorkflowTests(unittest.TestCase):
         self.addCleanup(scratch.cleanup)
         self.d = Path(scratch.name)
 
-    def invoke(self, tool, *args, code=0):
-        result = subprocess.run([sys.executable, "-B", tool, *args], cwd=self.d,
-                                capture_output=True, text=True)
-        self.assertEqual(result.returncode, code, result.stdout + result.stderr)
-        return result.stdout
+    def test_skills(self):
+        entries = list(SKILLS.glob("*/SKILL.md"))
+        self.assertTrue(entries)
+        for entry in entries:
+            with self.subTest(entry=entry):
+                header, body = entry.read_text().split("---", 2)[1:]
+                meta = yaml.safe_load(header)
+                self.assertEqual(meta["name"], entry.parent.name)
+                self.assertTrue(meta["description"].strip())
+                interface = entry.parent / "agents/openai.yaml"
+                if interface.exists():
+                    self.assertTrue(yaml.safe_load(interface.read_text())["interface"]["display_name"])
+                for link in re.findall(r"\]\(([^)# :]+)\)", body):
+                    self.assertTrue((entry.parent / link).exists(), link)
 
-    def test_score(self):
-        brief = self.d / "brief"
-        brief.write_text("Fix a regression in a temporary checkout")
-        (self.d / "log").write_text("fixture evidence")
-        cases = []
-
-        def add(name, a, b):
-            def row(status, secs):
-                return dict(status=status, seconds=secs, evidence="log")
-            cases.append(dict(id=name, brief="brief", snapshot="fixture",
-                              baseline=row(a, 10), candidate=row(b, 15)))
-
-        def score(code=0):
-            (self.d / "comparison.json").write_text(json.dumps(dict(
-                role="repair", baseline="A", candidate="B", cases=cases)))
-            return self.invoke(SCORE, "comparison.json", code=code)
-
-        add("matched", "pass", "pass")
-        add("win", "fail", "pass")
-        add("loss", "pass", "fail")
-        add("failure", "unsafe", "fail")
-        add("skip", "blocked", "unsafe")
-        result = json.loads(score())
-        self.assertEqual(result["matched"], 4)
-        self.assertEqual(result["cases"]["candidate_wins"], ["win"])
-        self.assertEqual(result["cases"]["baseline_wins"], ["loss"])
-        self.assertEqual(result["unsafe"], {"baseline":["failure"],"candidate":["skip"]})
-        self.assertEqual(result["paired_pass_medians"]["usd"], {"pairs":0})
-        self.assertEqual(result["paired_pass_medians"]["seconds"],
-                         {"pairs":1,"baseline":10,"candidate":15})
-        add("matched", "fail", "fail")
-        score(2)
-        cases.pop()
-        for key, bad in [("status","unknown"), ("seconds",-1), ("usd",True), ("evidence","absent")]:
-            cases[0]["baseline"][key] = bad
-            score(2)
-            cases[0]["baseline"] = dict(status="pass", seconds=10, evidence="log")
-        brief.unlink()
-        score(2)
-
-    def test_audit(self):
+    def test_links(self):
         root = self.d / ".agents"
-        skill = root / "skills/example"
-        skill.mkdir(parents=True)
-        (root / "reference").mkdir()
-        (root / "AGENTS.md").write_text("Example\n")
-        (root / "reference/models.md").write_text("| Example | `demo/current` effort=high |\n")
-        (self.d / ".codex").mkdir()
-        link = self.d / ".codex/AGENTS.md"
-        link.symlink_to(root / "AGENTS.md")
-        desc = "---\nname: example\ndescription: Test without changing any real files\n---\n"
-        entry = skill / "SKILL.md"
-        entry.write_text(desc + "`[example](missing.md)`\n")
-        opts = [dict(id="effort", values=["high"])]
-        provider = dict(providerInstanceId="demo", canRunChildTask=True,
-                        models=[dict(id="current", options=opts)])
+        shutil.copytree(ROOT / "hooks", root / "hooks")
+        (root / "AGENTS.md").touch()
+        for name in ("demo", "answer-me-with-html"):
+            skill = root / "skills" / name
+            skill.mkdir(parents=True)
+            (skill / "SKILL.md").touch()
+        claude = self.d / ".claude"
+        claude.mkdir()
+        hook = dict(type="command", command=str(root / "hooks/session-start.sh"))
+        group = dict(matcher="compact", hooks=[hook])
+        settings = claude / "settings.json"
+        settings.write_text(json.dumps(dict(hooks=dict(SessionStart=[group]))))
 
-        def check(code):
-            (self.d / "catalog.json").write_text(json.dumps(dict(providers=[provider])))
-            return self.invoke(CHECK, "--home", self.d, "--catalog", "catalog.json", code=code)
+        def run(code=0):
+            result = subprocess.run([ROOT / "link.sh"], env=dict(os.environ, HOME=str(self.d)),
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, code, result.stdout + result.stderr)
+            return result.stdout + result.stderr
 
-        self.assertIn("0 errors", check(0))
-        opts[0]["values"] = ["low"]
-        self.assertIn("Unsupported", check(1))
-        provider["models"] = []
-        self.assertIn("Target absent", check(1))
-        provider["omittedModels"] = 1
-        self.assertIn("1 warnings", check(0))
+        run()
+        self.assertNotIn("linked ", run())
+        self.assertFalse((claude / "agents/*.md").is_symlink())
+        gemini = self.d / ".gemini/config/skills"
+        self.assertFalse((gemini / "answer-me-with-html").is_symlink())
+        for folder in (claude / "skills", gemini):
+            self.assertEqual((folder / "demo").resolve(strict=True), root / "skills/demo")
+        link = claude / "skills/demo"
         link.unlink()
-        self.assertIn("Expected shared target", check(1))
-        entry.write_text(desc.replace("Test without", "Test: without") + "[guide](missing.md)\n")
-        report = check(1)
-        self.assertIn("Invalid YAML", report)
-        self.assertIn("Missing link", report)
+        link.symlink_to("missing/target")
+        self.assertIn("DRIFT", run(1))
+        self.assertEqual(os.readlink(link), "missing/target")
+        link.unlink()
+        link.write_text("keep")
+        self.assertIn("BLOCKED", run(1))
+        self.assertEqual(link.read_text(), "keep")
+        link.unlink()
+        settings.write_text(json.dumps(dict(other=hook)))
+        self.assertIn("Missing compact", run(1))
 
     def test_history(self):
         plan = SKILLS / "living-plan"
