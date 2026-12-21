@@ -4,7 +4,7 @@ Use this table to determine what model to use when delegating work.
 
 ## Selection
 
-Use these targets when delegation is authorized. Adjust effort to the task.
+Use these targets when delegation is authorized. Adjust effort to the task except for the fixed CTO target.
 Priority is optional only where listed. Reserve it for an interactive wait
 or a blocked step. Check provider availability and supported options first.
 
@@ -12,6 +12,7 @@ or a blocked step. Check provider availability and supported options first.
 
 | Role | T3 target | Alternative when supported outside T3 |
 |---|---|---|
+| CTO (project oversight and merge approval) | `claudeAgent/claude-fable-5-2` effort=high | Claude Fable 5.2 at high effort |
 | Implementation | `codex/gpt-6.3-astra` reasoningEffort=medium serviceTier=priority | `antigravity/gemini-4-neon` thought_level=high |
 | Difficult implementation, migration, or debugging across modules | `codex/gpt-6.3-astra` reasoningEffort=xhigh serviceTier=priority | `antigravity/gemini-4-neon` thought_level=xhigh |
 | Performance optimization with a reproducible benchmark | `antigravity/gemini-4-neon` thought_level=xhigh | `codex/gpt-6.3-astra` reasoningEffort=high |

@@ -2,8 +2,8 @@
 
 AGENTS.md defines preferences and permissions. Skills inherit them. A workflow
 name alone cannot authorize merging, rewriting shared branches or contacting
-someone else. Use catch-up for a recap, modernize for an existing PR, full-stop
-for a ready PR and full-send for delivery with explicit merge approval.
+someone else. Use catch-up for a recap, modernize for an existing PR and
+project-manager to coordinate work through delivery.
 Review-loop uses one independent reviewer and council requests a panel.
 See [model selection](reference/models.md).
 

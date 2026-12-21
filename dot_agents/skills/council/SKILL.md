@@ -1,46 +1,24 @@
 ---
 name: council
-description: Use when the user explicitly asks for a council review or council score.
+description: Convene independent perspectives when the developer requests Council or a council score, or Project Manager escalates a consequential decision.
 ---
 
 # Council
 
-Default to a single read-only round. When repairs are authorized, address
-known issues and outstanding feedback first. Run relevant checks.
+Answer one question where independent perspectives could change the decision. The developer can call Council directly. The PM convenes it on their own initiative or at the CTO's recommendation. Use it sparingly for hard-to-reverse choices, competing approaches, unresolved disagreement or persistent failures after reassessing the premise.
 
-Run three fresh read-only delegates in parallel using the [model priority](../../reference/models.md).
-Use distinct eligible families first. Reuse an eligible family in a fresh
-session if needed and report the mix. Respect host limits and report gaps.
+## One independent round
 
-For code reviews or `council N`, ask each delegate for a score out of 10. Tell
-them to flag low-value or redundant tests and not deduct points for missing
-permanent tests on narrow fixes or UI polish when proof is provided.
+Give three fresh, read-only delegates the same neutral question, goal, constraints, options and primary evidence. Launch them in parallel without sharing prior recommendations or each other's answers. Use distinct eligible families from the [model priority](../../reference/models.md) first. Reuse a family in a fresh session if necessary and report coverage gaps.
 
-## Running rounds
+Assign each a different perspective suited to the decision. Examples include failure and recovery, simplicity and maintenance, and compatibility across user roles and clients. Include this brief with each assignment.
 
-- Verify each delegate's findings against the code as results arrive, but do
-  not edit files until all delegates finish the round.
-- For authorized repairs, fix confirmed bugs and repeat for up to three rounds.
-  Stop early at the requested score or when no actionable findings remain.
-  Report any unmet target.
-- Fight scope creep: never add tests or helpers just to chase nits or higher
-  scores. If the PR size starts to grow meaningfully from review changes, stop
-  immediately and check with the user.
+> Evaluate the whole decision from your assigned perspective. Recommend a course of action, cite evidence, identify the strongest objection to your recommendation and name the cheapest check that could change your mind. Stay read-only. Do not delegate or post externally.
 
-## Reporting
+## Synthesize
 
-Report all results in the thread. Only when updating the user's PR is in scope, include a table like this in its description using the actual model names:
+Verify decisive claims. Lead with the recommendation and tradeoff, then explain agreement, disagreement and any material minority objection. Weight evidence over votes. Identify what would resolve remaining uncertainty and who owns the next decision.
 
-```markdown
-## Council review
+Only score on request. For `council N`, tell reviewers what to assess, collect independent scores out of 10 before revealing the target, then report each model's score against N. Mark missing scores as unknown.
 
-Rounds: 2
-
-| Delegate | Round 1 | Round 2 |
-| --- | --- | --- |
-| Reviewer A | 7/10 | 9/10 |
-| Reviewer B | 8/10 | 10/10 |
-| Reviewer C | 7/10 | 9/10 |
-```
-
-Write `no score` if a delegate omits one; never invent a score.
+End after synthesis. Route authorized implementation fixes and rechecks through [Review Loop](../review-loop/SKILL.md). Council grants no merge permission.
