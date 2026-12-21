@@ -36,6 +36,9 @@ grok = { version = "latest", bin = "grok", platforms = { windows-arm64 = { bin =
 btop = { version = "latest", os = ["linux"] }
 duckdb = { version = "latest", matching = "duckdb-cli-" }
 "npm:simlock" = "latest"
+opencode = { version = "latest", allow_builds = ["@opencode/cli"] }
+antigravity-cli = "latest"
+tmux = "latest"
 
 [tool_alias]
 # DuckDB 2.x renamed CLI assets; bypass the bundled Aqua recipe's old ZIP name.
@@ -57,3 +60,6 @@ macos-x64 = { url = "https://static.devin.ai/cli/{{version}}/devin-{{version}}-x
 
 [settings]
 minimum_release_age_excludes = ["amp", "npm:droid", "codex", "npm:@earendil-works/pi-coding-agent", "claude", "npm:simlock"]
+
+[settings.self_update]
+auto = true

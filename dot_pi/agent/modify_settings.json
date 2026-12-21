@@ -20,14 +20,13 @@ desired = json.loads(r'''{
   ],
   "enabledModels": [
     "openai-codex/gpt-6.3-astra",
-    "openai-codex/gpt-6-astra",
     "openai-codex/gpt-6-luna",
     "cursor/grok-4.7@256k:fast",
-    "openai-codex/gpt-6.1-sol",
-    "openai-codex/gpt-6.1-terra",
     "claude-bridge/claude-opus-5-5",
     "claude-bridge/claude-haiku-5-5",
-    "claude-bridge/claude-fable-5-1"
+    "claude-bridge/claude-fable-5-2",
+    "openai-codex/gpt-6.2-sol",
+    "openai-codex/gpt-6.2-astra"
   ],
   "tuiMode": "fullscreen"
 }''')
@@ -35,3 +34,4 @@ for key in ("lastChangelogVersion", "extensionChangelogVersions"):
     if key in current:
         desired[key] = current[key]
 json.dump(desired, sys.stdout, indent=2)
+print()

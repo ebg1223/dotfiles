@@ -2,7 +2,7 @@
 Description=Plans HTML server (~/plans)
 
 [Service]
-ExecStart=/ethan/data/mise/installs/bun/latest/bin/bun run {{ .chezmoi.homeDir }}/plans-server/server.ts
+ExecStart={{ .chezmoi.homeDir }}/.local/share/mise/installs/bun/latest/bin/bun run {{ .chezmoi.homeDir }}/plans-server/server.ts
 Restart=on-failure
 Environment=PORT=7788
 Environment=HOST=100.68.72.82

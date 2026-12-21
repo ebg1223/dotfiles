@@ -83,7 +83,7 @@ enabled = true
 enabled = true
 
 [plugins."t3-pstack@t3-pstack"]
-enabled = true
+enabled = false
 
 [marketplaces.agent-toolkit-for-aws]
 last_updated = "2026-08-20T20:12:26Z"
@@ -108,7 +108,7 @@ trusted_hash = "sha256:11d7b53fbeb9861a03b33c63ffd33734b5248f3522bdd96fbcd7c3840
 
 [hooks.state."t3-pstack@t3-pstack:hooks/codex-hooks.json:session_start:0:0"]
 trusted_hash = "sha256:ba5a989f28dad7759bb342207253f3de8ad200d793456ebcc8611632f96bfa3b"
-trusted_content_hash = "sha256:7f1f7a6fb47925047f26cc0e6e7a024a130f14beabe1ef35a2788f1a1bf30119"
+trusted_content_hash = "sha256:8c69ad14498442ad5e5ae544ce24bf95f62c034eae2238c3750c3013614e8642"
 
 [projects."{{ if eq .chezmoi.os "linux" }}/ethan/src{{ else }}{{ .chezmoi.homeDir }}/src{{ end }}/synara-omp"]
 trust_level = "trusted"
@@ -143,7 +143,7 @@ trust_level = "trusted"
 [projects."/tmp/paseo-real-omp-QevGKH"]
 trust_level = "trusted"
 
-[projects."{{ if eq .chezmoi.os "linux" }}/ethan/src{{ else }}{{ .chezmoi.homeDir }}/src{{ end }}/WHHC-CUA"]
+[projects."{{ .chezmoi.homeDir }}/src/WHHC-CUA"]
 trust_level = "trusted"
 
 [projects."{{ if eq .chezmoi.os "linux" }}/ethan/src{{ else }}{{ .chezmoi.homeDir }}/src{{ end }}/oh-my-pi"]
@@ -249,5 +249,11 @@ trust_level = "trusted"
 trust_level = "trusted"
 
 [projects."{{ .chezmoi.homeDir }}/.bb/plugins/environment-personal-workspace/host-data/workspaces/thr_v63n5gz6bn"]
+trust_level = "trusted"
+
+[projects."{{ .chezmoi.homeDir }}/.t3/projects/e36"]
+trust_level = "trusted"
+
+[projects."{{ .chezmoi.homeDir }}/src/firstsign-marketing-site"]
 trust_level = "trusted"
 

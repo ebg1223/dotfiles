@@ -1,0 +1,3 @@
+# Agent sessions run with umask 077. Pin the usual value so chezmoi compares and
+# writes the same permissions everywhere. Run `chezmoi init` after changing this.
+umask = 0o022
