@@ -1,0 +1,6 @@
+interface:
+  display_name: "Project Manager"
+  short_description: "Coordinate a project through a verified outcome"
+
+policy:
+  allow_implicit_invocation: false

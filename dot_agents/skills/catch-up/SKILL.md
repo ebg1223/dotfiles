@@ -1,6 +1,6 @@
 ---
 name: catch-up
-description: Trigger this if the user says 'catch up' or 'catch me up'.
+description: Checks whether an old thread's work is still needed, then summarizes where it stands and the next step. Use when the user says 'catch up' or 'catch me up'.
 ---
 
 # Catch Up
