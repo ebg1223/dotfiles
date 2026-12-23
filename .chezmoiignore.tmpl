@@ -33,3 +33,8 @@ README.md
 .config/wiremix
 .config/xdg-terminals.list
 {{ end }}
+
+{{ if or (ne .chezmoi.os "darwin") (ne .chezmoi.hostname "Ethans-MacBook-Air") (ne .chezmoi.username "ethan") }}
+Library/LaunchAgents/com.ethan.build-cleanup.plist
+.local/bin/build-cleanup
+{{ end }}
