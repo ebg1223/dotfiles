@@ -1,0 +1,151 @@
+#!/usr/bin/python3
+"""Clean stale mbair build dependencies. Run with --dry-run to preview."""
+import argparse
+import datetime
+import fcntl
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import time
+
+HOME = Path.home()
+DAY = 86400
+GIB = 1024 ** 3
+STATE = HOME / "Library/Application Support/build-cleanup"
+
+
+def output(*args):
+    return subprocess.check_output(args, text=True, errors="replace", timeout=60)
+
+
+def busy():
+    processes = output("ps", "-axo", "comm=").splitlines()
+    if any(Path(p).name in {"Xcode", "xcodebuild", "XCBBuildService", "swift-build",
+                            "swift-frontend", "clang", "pod", "ninja", "make", "cmake"}
+           for p in processes):
+        return True
+    s = json.loads(output("simlock", "daemon", "status", "--json"))
+    return (s["daemon"]["health"] != "running" or s["leases"] or s["waiting"]
+            or s["queueDepth"] or s["physicalQueueDepth"] or s["installs"]
+            or s["capacity"]["global"]["reserved"])
+
+
+def candidates():
+    src = HOME / "src"
+    for root in [*src.glob("whhc-n[0-9]"), *(src / "whhc-ios-builds").glob("*")]:
+        if not re.fullmatch(r"whhc-n\d|[a-f0-9]{7,40}(-[\w.-]+)?", root.name):
+            continue
+        if root.resolve() != root or not (root / "bun.lock").is_file() or not (root / "package.json").is_file():
+            continue
+        ios = root / "apps/native/ios"
+        paths = [root / "node_modules"]
+        for folder in ("apps", "packages", "tooling"):
+            paths.extend((root / folder).glob("*/node_modules"))
+        lock = ios / "Podfile.lock"
+        manifest = ios / "Pods/Manifest.lock"
+        if lock.is_file() and manifest.is_file() and lock.read_bytes() == manifest.read_bytes():
+            paths.extend([ios / "build/generated", ios / "Pods"])
+        for path in paths:
+            if (root / ".git").exists() and path.exists():
+                if output("git", "-C", root, "ls-files", "--", path.relative_to(root)):
+                    continue
+            yield path, 1
+
+    caches = HOME / "Library/Caches"
+    for parent in (caches / "whhc-native/derived-data", HOME / "Library/Developer/Xcode/DerivedData"):
+        for project in parent.glob("*"):
+            if (project / "info.plist").is_file():
+                for name in ("Build/Intermediates.noindex", "Index.noindex", "ModuleCache.noindex"):
+                    yield project / name, 3
+    for project in [*src.glob("whhc-n[0-9]-build"), *src.glob("whhc-n[0-9]-release")]:
+        if (project / "info.plist").is_file():
+            yield project / "Build/Intermediates.noindex", 3
+    for kind in ("Release", "External"):
+        for package in (caches / "CocoaPods/Pods" / kind).glob("*"):
+            yield package, 7
+
+
+def stale(path, cutoff):
+    if path.resolve() != path or not path.is_dir() or path.stat().st_mtime >= cutoff:
+        return False
+    with os.scandir(path) as entries:
+        for entry in entries:
+            if entry.name in {".git", ".keep-build", ".hg"} or entry.name.endswith((".app", ".xcarchive", ".dSYM")):
+                return False
+            if entry.stat(follow_symlinks=False).st_mtime >= cutoff:
+                return False
+            if entry.is_dir(follow_symlinks=False) and not stale(Path(entry.path), cutoff):
+                return False
+    return True
+
+
+def prune(dry):
+    current = json.loads(output("mise", "ls", "--current", "--json"))
+    unused = json.loads(output("mise", "ls", "--prunable", "--json"))
+    agents = b"\n".join(p.read_bytes() for p in (HOME / "Library/LaunchAgents").glob("*.plist"))
+    tools = []
+    for tool in sorted(current.keys() & unused.keys()):
+        if tool in {"rust", "node", "npm:simlock", "npm:agent-device"}:
+            continue
+        if not any(v["installed"] for v in current[tool]):
+            continue
+        if any(os.fsencode(v["install_path"]) in agents for v in unused[tool]):
+            continue
+        tools.append(tool)
+    if tools:
+        subprocess.run(["mise", "prune", "--tools", "--dry-run" if dry else "-y", *tools], check=True)
+
+
+def run(args):
+    now = time.time()
+    before = shutil.disk_usage(HOME).free
+    night = STATE / "nightly"
+    weekly = STATE / "weekly"
+    today = datetime.datetime.now().replace(hour=3, minute=15, second=0, microsecond=0).timestamp()
+    if today > now:
+        today -= DAY
+    due = not night.exists() or night.stat().st_mtime < today
+    if args.scheduled and not due and before >= 30 * GIB:
+        return
+    print(datetime.datetime.now().isoformat(), "preview" if args.dry_run else "cleanup", flush=True)
+    if busy():
+        print("Skipped while builds or Simlock work are active")
+        return
+    opened = {line[1:] for line in output("lsof", "-nP", "-u", str(os.getuid()), "-Fn").splitlines()
+              if line.startswith("n" + str(HOME) + "/")}
+    for path, days in candidates():
+        if not path.is_dir() or any(p == str(path) or p.startswith(str(path) + "/") for p in opened):
+            continue
+        if not stale(path, now - days * DAY):
+            continue
+        if not args.dry_run:
+            if busy() or path.resolve() != path:
+                print("Stopped because activity or path changed")
+                return
+            shutil.rmtree(path)
+        print("Would remove" if args.dry_run else "Removed", path, flush=True)
+    if not weekly.exists() or weekly.stat().st_mtime < now - 7 * DAY:
+        if busy():
+            return
+        prune(args.dry_run)
+        if not args.dry_run:
+            weekly.touch()
+    if not args.dry_run:
+        night.touch()
+        print("Free space change: %+.2f GiB" % ((shutil.disk_usage(HOME).free - before) / GIB))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--scheduled", action="store_true", help="Only run when due or below 30 GiB free")
+    args = parser.parse_args()
+    os.chdir(HOME)
+    os.environ["PATH"] = f"/opt/homebrew/bin:{HOME}/.local/share/mise/shims:/usr/bin:/bin:/usr/sbin:/sbin"
+    STATE.mkdir(mode=0o700, parents=True, exist_ok=True)
+    with (STATE / "lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        run(args)
