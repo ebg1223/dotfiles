@@ -19,7 +19,7 @@ class WorkflowTests(unittest.TestCase):
     def setUp(self):
         scratch = tempfile.TemporaryDirectory()
         self.addCleanup(scratch.cleanup)
-        self.d = Path(scratch.name)
+        self.d = Path(scratch.name).resolve()
 
     def test_skills(self):
         entries = list(SKILLS.glob("*/SKILL.md"))
@@ -60,6 +60,10 @@ class WorkflowTests(unittest.TestCase):
         run()
         self.assertNotIn("linked ", run())
         self.assertFalse((claude / "agents/*.md").is_symlink())
+        for folder in (".gemini", ".gemini/config"):
+            link = self.d / folder / "GEMINI.md"
+            self.assertTrue(link.is_symlink())
+            self.assertTrue(link.samefile(root / "AGENTS.md"))
         gemini = self.d / ".gemini/config/skills"
         self.assertFalse((gemini / "answer-me-with-html").is_symlink())
         for folder in (claude / "skills", gemini):

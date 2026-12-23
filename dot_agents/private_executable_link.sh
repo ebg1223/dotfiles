@@ -19,7 +19,8 @@ link() {
   fi
 }
 for file in .claude/CLAUDE.md .claude/AGENTS.md .codex/AGENTS.md .grok/AGENTS.md \
-            .config/opencode/AGENTS.md .gemini/AGENTS.md .gemini/config/AGENTS.md; do
+            .config/opencode/AGENTS.md .gemini/AGENTS.md .gemini/config/AGENTS.md \
+            .gemini/GEMINI.md .gemini/config/GEMINI.md; do
   link "$A/AGENTS.md" "$HOME/$file"
 done
 for d in "$A"/skills/*; do
