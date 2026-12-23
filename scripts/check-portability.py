@@ -56,13 +56,16 @@ for os_name, arch, home in [
     names = {m.name.rstrip("/") for m in members}
     assert ".zshenv" in names, os_name
     assert ".config/oh-my-posh/rudolfs-light.omp.json" in names, os_name
+    for path in (".gemini/GEMINI.md", ".gemini/config/GEMINI.md"):
+        link = archive.getmember(path)
+        assert link.issym() and link.linkname == f"{home}/.agents/AGENTS.md", (os_name, path)
     links = 0
     for member in members:
         name = member.name
         assert not name.startswith(("living-plans/", "scripts/", "README.md")), name
         if os_name == "darwin":
             assert not name.startswith((".config/systemd/", ".config/hypr/", ".config/waybar/")), name
-        if member.issym() and name.startswith((".agents/", ".claude/", ".codex/", ".grok/")):
+        if member.issym() and name.startswith((".agents/", ".claude/", ".codex/", ".grok/", ".gemini/")):
             target = member.linkname
             if target.startswith(home + "/"):
                 target = target[len(home) + 1:]
