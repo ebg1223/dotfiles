@@ -28,7 +28,7 @@ For example, while an implementer fixes a confirmed web draft-loss bug, a resear
 
 ## Choose the right review
 
-Choose reviews independently and reassess as the work evolves.
+Choose reviews independently and reassess as the work evolves. At the start, ask once which models to use for the reviews you expect, unless the developer already said, so a review does not stall later.
 
 - **CTO — Are we solving the right problem in the simplest effective way?** For complex or planned multi-stage work, start [CTO oversight](references/cto.md) immediately. Schedule recurring check-ins, confirm they happen and act on findings. Even on a simple task, if successive fixes or clarifications keep working around the same assumption, pause the next patch and request a CTO review immediately.
 - **Review Loop — Is this implementation ready for production?** Run [Review Loop](../review-loop/SKILL.md) on a coherent, tested change before declaring it merge-ready when a regression would be costly, behavior spans components or clients, or checks leave material uncertainty. Even a one-line permission change can qualify. Batch related edits and skip routine low-risk changes unless requested.

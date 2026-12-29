@@ -1,14 +1,14 @@
 # CTO reviews
 
-Use the [CTO model](../../../reference/models.md) for every review. The project manager owns follow-through. Count a review only when the independent CTO returns findings.
+Use the model the developer named for CTO reviews. If they named none, ask once before the first review. Record the choice in the brief so scheduled reviews use it. The project manager owns follow-through. Count a review only when the independent CTO returns findings.
 
 ## Automatic check-ins
 
 For complex or multi-stage projects, dispatch the first review now. Use the host's native scheduler to run the following prompt every 30 minutes while active. Fill in the project and brief location once.
 
-> Review [project] automatically using [CTO brief]. If the project has paused or ended, disable this schedule. If a CTO review is in flight, skip this tick. Otherwise dispatch a fresh read-only CTO with the latest project evidence, then record the response and any course correction. Leave the existing schedule in place.
+> Review [project] automatically using [CTO brief]. If the project has paused or ended, disable this schedule. If a CTO review is in flight, or nothing material has changed since the last review, skip this tick. Otherwise dispatch a fresh read-only CTO with the latest project evidence, then record the response and any course correction. Leave the existing schedule in place.
 
-In T3, use `schedule_task` with `bindToCurrentThread: true` and `schedule: {"type":"interval","everyMs":1800000}`. The scheduled turn calls `delegate_task` with the CTO target. Save the schedule ID, verify it is enabled and report the next run. Update the same schedule on resume. Disable it on pause, cancellation or completion.
+In T3, use `schedule_task` with `bindToCurrentThread: true` and `schedule: {"type":"interval","everyMs":1800000}`. The scheduled turn calls `delegate_task` with the recorded CTO model. Save the schedule ID, verify it is enabled and report the next run. Update the same schedule on resume. Disable it on pause, cancellation or completion.
 
 Check that reviews actually return. Investigate missed runs and repair the schedule. If scheduling is unavailable, disclose the gap and initiate reviews at milestones yourself. If the CTO is unavailable, report the missing review. A self-check cannot authorize a merge.
 

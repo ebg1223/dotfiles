@@ -5,9 +5,9 @@ name alone cannot authorize merging, rewriting shared branches or contacting
 someone else. Use catch-up for a recap, modernize for an existing PR and
 project-manager to coordinate work through delivery.
 Review-loop uses one independent reviewer and council requests a panel.
-See [model selection](reference/models.md).
+The user names the models for reviews and panels. There are no preset models.
 
-Chezmoi installs the shared instructions, model reference, Claude compaction
+Chezmoi installs the shared instructions, Claude compaction
 hook, linker, installer lockfile and locally maintained skills. Codex discovers
 skills here directly. Claude reads symlinks. After applying chezmoi or changing
 skills, run `~/.agents/link.sh` with Python 3 installed. It also links Grok,
@@ -15,6 +15,8 @@ OpenCode and Gemini instructions and sets up Gemini skill discovery, excluding
 answer-me-with-html. Existing files and incorrect links are reported for review.
 Remove obsolete symlinks only after verifying their targets.
 
-Keep local edits to grilling when updating installer skills. The lockfile
-records installer provenance. Restore other downloaded skills separately.
+Grilling, wait-what, wizard and answer-me-with-html all have local edits that an
+installer update can overwrite. Back up and compare them before updating, then
+reapply the edits. Chezmoi tracks only grilling. The lockfile records installer
+provenance.
 Touch `hooks/off` to silence the Claude compaction note.
