@@ -5,7 +5,8 @@ name alone cannot authorize merging, rewriting shared branches or contacting
 someone else. Use catch-up for a recap, modernize for an existing PR and
 project-manager to coordinate work through delivery.
 Review-loop uses one independent reviewer and council requests a panel.
-The user names the models for reviews and panels. There are no preset models.
+The user names the models for reviews and panels. Only astra-opus-team presets
+models: GPT-6.3 Astra in Persistent Mode leads Claude Opus 5.6 subagents.
 
 Chezmoi installs the shared instructions, Claude compaction
 hook, linker, installer lockfile and locally maintained skills. Codex discovers

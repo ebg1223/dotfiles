@@ -1,8 +1,8 @@
 # Dotfiles for Linux and macOS
 
 Chezmoi manages shell and application settings, shared agent instructions,
-the Claude compaction hook and seven skills in `~/.agents`.
-These are catch-up, council, grilling, living-plan, modernize, project-manager
+the Claude compaction hook and eight skills in `~/.agents`.
+These are astra-opus-team, catch-up, council, grilling, living-plan, modernize, project-manager
 and review-loop. Claude links to the shared skills. Codex reads
 them directly. Run `~/.agents/link.sh` after applying to link additional
 installed skills and configure Gemini and OpenCode discovery. See the
