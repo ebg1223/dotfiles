@@ -49,7 +49,6 @@ For creating a new plan or running a structural reconciliation pass, read [refer
   - `plain`: 2-4 sentences a newcomer understands: what it is, why it matters, what is actually left. No project lingo without explanation.
   - `details`: the precise technical record with citations (doc numbers, PRs, run ids, exact counts/dollars). Never delete facts to simplify; move them into `details`.
 - **Append, don't erase history.** Completed phases stay (collapsed). Superseded plans get status changes, not deletion. `updateLog` gets a dated entry on EVERY edit, newest first.
-- After any edit, **verify DATA still parses** before telling the user you are done.
 
 ## When to UPDATE an existing living plan (the sync loop)
 
@@ -66,11 +65,11 @@ Update the plan when the current task changes an effort it tracks: its scope, de
    - operational detail from the work (commands run, verification output, recovery notes) goes in the embedded runbook via `plan-data runbook-append`, cited from the plan, not into DATA
 3. **Do not editorialize away bad news.** Blocked is blocked; failed runs are recorded. The document's value is that it is true.
 4. Drift check while you are in there: if the document disagrees with reality anywhere, fix it and note it in `updateLog`.
-5. Verify the result. Follow the project and user permissions for commits, pushes and publication.
+5. Follow the project and user permissions for commits, pushes and publication.
 
 ## Orchestrating from a living plan (subagents)
 
-The plan file is the orchestrator's source of truth for the whole job, not a handout. Never tell a subagent to "read the plan.html file": they burn context on 14KB of renderer plus unrelated sections and may act outside their slice.
+The plan file is the orchestrator's source of truth for the whole job, not a handout. Never tell a subagent to "read the plan.html file": they burn context on the renderer and unrelated sections and may act outside their slice.
 
 Instead, read DATA via `plan-data read` and:
 
@@ -78,7 +77,9 @@ Instead, read DATA via `plan-data read` and:
 - **Own the write-back**: subagents report results; the orchestrator applies them unless plan editing is the explicit delegated task.
 - Always pass down relevant ruled decisions and `orientation.principles` directly in the brief.
 
-## Verification (always, after create or update)
+## Verification
+
+`plan-data write` and `runbook-append` validate DATA before saving and exit with an error on failure, so a successful run needs no separate check. After creating a plan or editing the HTML directly, run:
 
 ```bash
 <skill-dir>/scripts/plan-data check <plan.html>

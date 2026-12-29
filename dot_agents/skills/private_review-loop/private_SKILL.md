@@ -7,8 +7,8 @@ description: Use when the developer requests a review loop or Project Manager se
 
 Assess whether the implementation is ready for production. Keep strategic questions about project direction with the CTO.
 
-Use the [model priority](../../reference/models.md) for a fresh independent
-reviewer. A plain review is read-only. Apply repairs only within authorized scope.
+Use the model the developer named for a fresh independent reviewer. If they
+named none, ask once before the first round. A plain review is read-only. Apply repairs only within authorized scope.
 
 Make the smallest changes that resolve verified findings. Push back on scope
 creep. If the PR size starts to grow meaningfully from review changes, stop

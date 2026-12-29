@@ -9,7 +9,7 @@ Answer one question where independent perspectives could change the decision. Th
 
 ## One independent round
 
-Give three fresh, read-only delegates the same neutral question, goal, constraints, options and primary evidence. Launch them in parallel without sharing prior recommendations or each other's answers. Use distinct eligible families from the [model priority](../../reference/models.md) first. Reuse a family in a fresh session if necessary and report coverage gaps.
+Give three fresh, read-only delegates the same neutral question, goal, constraints, options and primary evidence. Launch them in parallel without sharing prior recommendations or each other's answers. Use the models the developer named. If they named none, ask once before launching. If they named fewer than three, reuse one in a fresh session. Report coverage gaps.
 
 Assign each a different perspective suited to the decision. Examples include failure and recovery, simplicity and maintenance, and compatibility across user roles and clients. Include this brief with each assignment.
 
